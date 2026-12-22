@@ -33,11 +33,11 @@ Uma coisa se mexe quando vai de um lugar a outro, ou em resposta ao dedo.
 - O marcador de nível, de mês e de página desliza até a opção escolhida. No calendário, ele acompanha o arraste.
 - Formulários curtos e detalhes do dia sobem num painel, que fecha puxando para baixo.
 - Botões cedem um pouco ao serem pressionados. Passar o mouse muda a cor, não o tamanho.
-- Entre páginas, o marcador do menu e o título da aula viajam até o lugar novo (`@view-transition`). O resto troca na hora: se a página inteira entrasse na animação, os cliques se perderiam por meio segundo.
+- Entre páginas, o marcador do menu desliza e o título da aula viaja até o lugar novo (View Transitions). O resto troca na hora: se a página inteira entrasse na animação, os cliques se perderiam por meio segundo.
 - Molas (`linear()`) só em deslocamento. Cor e opacidade usam transição comum, de 150 ms.
 - Com "reduzir movimento" ligado no sistema, nada desliza.
 
-Sem JavaScript, tudo continua funcionando com páginas inteiras.
+Enquanto uma página carrega, a curva do logo corre em azul, mas só se a resposta passar de meio segundo.
 
 ## O que denuncia IA
 
@@ -100,4 +100,4 @@ Papel quadriculado no fundo, quadradinho verde no fim dos títulos, títulos em 
 - [AI Slop Web Design](https://www.925studios.co/blog/ai-slop-web-design-guide), 925 Studios
 - catálogo da skill `kill-ai-slop`
 - [Springs em CSS](https://joshwcomeau.com/animation/linear-timing-function), Josh Comeau
-- [Transições entre páginas](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document), Chrome
+- [Transições de tela](https://developer.chrome.com/docs/web-platform/view-transitions), Chrome

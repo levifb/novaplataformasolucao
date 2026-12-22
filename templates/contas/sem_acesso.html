@@ -1,7 +1,0 @@
-{% extends 'contas/moldura.html' %}
-{% block titulo %}Área de assinantes | Curso Solução{% endblock %}
-{% block conteudo %}
-<h1>A área de assinantes ainda não abriu</h1>
-<p>Sua conta ({{ user.email }}) está criada, mas ainda não há aulas liberadas para assinantes. Se você é aluno do curso, avise o professor para corrigir o seu perfil.</p>
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="botao">Sair</button></form>
-{% endblock %}

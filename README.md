@@ -2,7 +2,9 @@
 
 Site do Curso Solução, de preparação para olimpíadas de matemática. Alunos encontram ali a próxima aula ao vivo, as gravações, os materiais em PDF, o calendário e os avisos dos professores.
 
-Refeita do zero em dezembro de 2026, a partir da [versão anterior](https://github.com/levifb/plataformasolucao).
+No ar em https://plataforma-solucao.vercel.app
+
+React, TypeScript e Vite na tela; uma API em TypeScript (Hono) com Postgres atrás. Refeita do zero em dezembro de 2026, a partir da [versão anterior](https://github.com/levifb/plataformasolucao).
 
 - [O que ela faz](docs/FUNCIONALIDADES.md)
 - [Como o código está organizado](docs/ARQUITETURA.md), com o plano para vender acesso a quem não é aluno
@@ -10,71 +12,51 @@ Refeita do zero em dezembro de 2026, a partir da [versão anterior](https://gith
 
 ## Rodar no computador
 
-Precisa de Python 3.12 ou mais novo.
+Precisa do Node 24. Não precisa de conta em serviço nenhum: o banco roda dentro do próprio Node.
 
 ```bash
-python -m venv .venv
-.venv\Scripts\activate          # no Linux ou Mac: source .venv/bin/activate
-pip install -r requirements.txt
-copy .env.exemplo .env          # no Linux ou Mac: cp
-python manage.py migrate
+npm install
+npm start
 ```
 
-Depois escolha um dos dois:
+Abra http://localhost:8787. Na primeira vez, o banco nasce com contas e conteúdo inventados: `aluno`, `dois-niveis`, `assinante`, `professor` e `admin`, todos `@demo.test`, com a senha `solucao-demo`. Tudo fica na pasta `.local/`; apague a pasta para recomeçar.
 
-```bash
-# dados inventados, para mexer à vontade
-python manage.py criar_demo
-
-# ou os dados da plataforma antiga (pasta com db.sqlite3 e media/)
-python manage.py importar_legado "../Plataforma Solução"
-```
-
-E suba o site em http://127.0.0.1:8000:
-
-```bash
-python manage.py runserver
-```
-
-O `criar_demo` mostra no terminal as contas criadas e a senha. A importação mantém as senhas antigas, não envia email e pode ser repetida sem duplicar nada. Para começar com o banco vazio, crie sua conta com `python manage.py createsuperuser`.
+Para mexer nas telas e ver a mudança na hora, use dois terminais: `npm run servidor` e `npm run dev`. O endereço passa a ser http://localhost:5173.
 
 ## Uso no dia a dia
 
-O professor entra com a própria conta e usa os botões de cada página. "Nova aula" e "Novo material" abrem o painel de administração; aula no calendário, cancelamento e post são feitos no próprio site.
+O professor entra com a própria conta e usa os botões de cada página. O resto fica em Administração. Alunos, professores, níveis e a edição de posts só aparecem para superusuários.
 
-Alunos, professores, níveis e a edição de posts ficam em Administração, só para superusuários. O aluno cadastrado recebe um email com o link para criar a senha.
+Ao cadastrar um aluno, a plataforma manda um email com o link para criar a senha. Enquanto o envio de email não estiver configurado, o link aparece na tela para o superusuário copiar e mandar. "Gerar link para criar outra senha", na página de cada pessoa, resolve o caso de quem esqueceu.
 
 ## Testes
 
 ```bash
-pip install -r requirements-dev.txt
-python -m playwright install chromium
+npx playwright install chromium   # só na primeira vez
 
-python manage.py test           # servidor, alguns segundos
-python manage.py test e2e       # navegador, tela de computador e de celular
-sh e2e/rodar.sh                 # tudo, em paralelo
+npm test                          # tudo
+npm run teste:servidor            # regras e acesso
+npm run teste:navegador           # telas, em computador e celular
 ```
 
-Rode tudo antes de cada push.
+Rode tudo antes de cada push: o que entra no `main` vai para o ar.
 
-## Publicar no PythonAnywhere
+## Publicar
 
-1. Clone o repositório num console Bash e instale: `pip3.13 install --user -r requirements.txt`.
-2. Copie `.env.exemplo` para `.env` e preencha o bloco de produção, com `DEBUG=False`. Sem `SECRET_KEY`, o site não sobe.
-3. Rode `python3.13 manage.py migrate` e `python3.13 manage.py collectstatic --noinput`.
-4. Na aba Web, crie o app com configuração manual e deixe o arquivo WSGI assim:
+Cada push no `main` publica na Vercel (projeto `plataforma-solucao`). A montagem aplica as migrações do banco e só depois a versão nova entra no ar. Se a montagem falhar, continua valendo a anterior.
 
-   ```python
-   import sys
-   sys.path.insert(0, '/home/SEUUSUARIO/novaplataformasolucao')
-   from config.wsgi import application
-   ```
+O banco é o Neon e os arquivos ficam no Vercel Blob, em modo privado, os dois ligados ao projeto pela aba Storage. As variáveis estão explicadas em [.env.exemplo](.env.exemplo).
 
-5. Em Static files, aponte `/static/` para a pasta `staticfiles`. Não crie um mapeamento para `media`: os PDFs passariam a abrir sem login.
-6. Ligue "Force HTTPS" e recarregue.
+O plano gratuito da Vercel não permite uso comercial. Antes de cobrar pela plataforma, passe para o Pro.
 
-Se já houver uma versão antiga no servidor, copie o `db.sqlite3` e a pasta `media/` dela antes de qualquer coisa e traga os dados com `importar_legado`.
+### Trazer os dados da plataforma antiga
 
-Para atualizar: `git pull`, `migrate`, `collectstatic` e recarregar. Copie o `db.sqlite3` antes de migrar.
+Com o `.env.local` preenchido (`vercel env pull .env.local`) e uma pasta com `db.sqlite3` e `media/`:
 
-O `.env`, o banco e a pasta `media/` ficam fora do git. O repositório é público, então links do Meet e dados de alunos não podem entrar no código.
+```bash
+npm run importar -- "C:/caminho/da/pasta"
+```
+
+Só funciona com o banco vazio. Com `--substituir` no fim, apaga tudo o que está no ar e põe os dados da pasta no lugar. Senhas e ids continuam os mesmos e ninguém recebe email.
+
+O repositório é público. Links do Meet, dados de alunos, bancos e PDFs não podem entrar nele.

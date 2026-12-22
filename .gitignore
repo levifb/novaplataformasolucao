@@ -1,13 +1,11 @@
 # segredos e dados reais: nunca versionar
-.env
+.env*
+!.env.exemplo
 *.sqlite3
-*.sqlite3-journal
 media/
+.local/
 
-.venv/
-__pycache__/
-*.pyc
-staticfiles/
+node_modules/
+dist/
+.vercel/
 .claude/
-.ruff_cache/
-e2e/capturas/
