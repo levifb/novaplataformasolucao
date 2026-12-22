@@ -1,0 +1,29 @@
+<section id="comentarios" class="comentarios">
+  <h2>{% if comentarios %}{{ comentarios|length }} comentário{{ comentarios|length|pluralize }}{% else %}Comentários{% endif %}</h2>
+  <ol>
+    {% for c in comentarios %}
+    <li class="comentario" id="comentario-{{ c.pk }}">
+      <p class="comentario-autor"><strong>{{ c.autor.nome_curto }}</strong>{% if c.autor.is_staff %} <span class="professor">Professor</span>{% endif %} <time datetime="{{ c.criado_em|date:'c' }}">{{ c.criado_em|date:"j/m/Y H:i" }}</time></p>
+      <div class="comentario-corpo">
+        <p class="texto">{{ c.texto }}</p>
+        {% if c.editavel or c.excluivel %}
+        <div class="comentario-acoes">
+          {% if c.editavel %}<a href="{{ c.url_editar }}" hx-get="{{ c.url_editar }}" hx-target="closest .comentario-corpo" hx-select="#editar" hx-swap="innerHTML">Editar</a>{% endif %}
+          {% if c.excluivel %}<form method="post" action="{{ c.url_excluir }}" hx-post="{{ c.url_excluir }}" hx-target="#comentarios" hx-select="#comentarios" hx-swap="outerHTML" hx-select-oob="#avisos:innerHTML" hx-confirm="Excluir este comentário?" data-confirmar="Excluir">{% csrf_token %}<button>Excluir</button></form>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  {% if aberto %}
+  <form method="post" class="comentar" hx-post="{{ request.path }}" hx-target="#comentarios" hx-select="#comentarios" hx-swap="outerHTML" hx-select-oob="#avisos:innerHTML" hx-disabled-elt="find button">
+    {% csrf_token %}
+    <label for="texto">{{ dica }}</label>
+    <textarea id="texto" name="texto" rows="3" required></textarea>
+    <button class="botao">Comentar</button>
+  </form>
+  {% else %}
+  <p class="comentarios-fechados">Os comentários estão desativados neste post.</p>
+  {% endif %}
+</section>

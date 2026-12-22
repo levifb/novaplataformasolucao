@@ -1,0 +1,19 @@
+<form class="filtros" method="get" role="search" data-filtros
+      hx-get="{{ request.path }}" hx-target="#lista" hx-select="#lista" hx-swap="outerHTML"
+      hx-push-url="true" hx-sync="this:replace"
+      hx-trigger="submit, change from:find .segmentos, input changed delay:250ms from:find input[type=search]">
+  {% if niveis|length > 1 %}
+  <fieldset class="segmentos" data-marcador>
+    <legend class="so-leitor">Nível</legend>
+    <label><input type="radio" name="nivel" value="" {% if not nivel_filtro %}checked{% endif %}><span>Todos</span></label>
+    {% for n in niveis %}
+    <label><input type="radio" name="nivel" value="{{ n.numero }}" {% if nivel_filtro == n.numero %}checked{% endif %}><span>{{ n.nome }}</span></label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+  <div class="busca">
+    <label class="so-leitor" for="q">{{ rotulo }}</label>
+    <input type="search" id="q" name="q" value="{{ busca }}" placeholder="{{ rotulo }}" autocomplete="off">
+    <button class="botao botao-leve">Buscar</button>
+  </div>
+</form>

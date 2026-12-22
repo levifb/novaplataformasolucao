@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load datas %}
+{% block titulo %}Materiais | Curso Solução{% endblock %}
+{% block conteudo %}
+<div class="largura pagina">
+  <div class="cabeca">
+    <h1>Materiais</h1>
+    {% if user.is_staff %}<a class="botao" href="{% url 'admin:aulas_material_add' %}">Novo material</a>{% endif %}
+  </div>
+  <p class="intro">Listas e apostilas para usar antes da aula. A versão resolvida fica na página de cada aula.</p>
+  {% include 'partes/filtros.html' with rotulo='Buscar por título ou descrição' %}
+  <div id="lista" class="lista">
+    <ul class="materiais">
+      {% for material in pagina %}
+      <li>
+        <div>
+          <h2>{{ material.titulo }}</h2>
+          <p class="linha-meta"><span>{{ material.nivel.nome }}</span><span>{{ material.criado_em|date:"j/m/Y" }}</span></p>
+          {% if material.descricao %}<p class="texto">{{ material.descricao }}</p>{% endif %}
+        </div>
+        <a class="botao botao-leve" href="{% url 'arquivo_material' material.pk %}" target="_blank" aria-label="Abrir PDF de {{ material.titulo }}">Abrir PDF</a>
+      </li>
+      {% empty %}
+      <li class="vazio">{% if busca %}Nenhum material com "{{ busca }}".{% else %}Ainda não há material para o seu nível.{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% include 'partes/paginacao.html' %}
+  </div>
+</div>
+{% endblock %}

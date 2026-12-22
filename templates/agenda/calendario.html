@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load datas %}
+{% block titulo %}Calendário | Curso Solução{% endblock %}
+{% block conteudo %}
+<div class="largura pagina">
+  <div class="cabeca">
+    <h1>Calendário</h1>
+    {% if user.is_staff %}
+    <div class="botoes">
+      <a class="botao botao-leve" href="{% url 'cancelar_aula_calendario' %}" data-painel>Cancelar aula</a>
+      <a class="botao" href="{% url 'nova_aula_calendario' %}" data-painel>Nova aula</a>
+    </div>
+    {% endif %}
+  </div>
+  <div class="calendario">
+    <div class="cal">
+      <nav class="segmentos" data-marcador data-trilho="#meses" aria-label="Mês">
+        {% for m in meses %}<a href="#mes-{{ m.id }}" {% if forloop.first %}aria-current="true"{% endif %}>{{ m.nome }}</a>{% endfor %}
+      </nav>
+      <div class="meses" id="meses">
+        {% for m in meses %}
+        <section id="mes-{{ m.id }}" aria-label="{{ m.nome }} de {{ m.ano }}">
+          <table>
+            <thead><tr><th abbr="domingo">dom</th><th abbr="segunda">seg</th><th abbr="terça">ter</th><th abbr="quarta">qua</th><th abbr="quinta">qui</th><th abbr="sexta">sex</th><th abbr="sábado">sáb</th></tr></thead>
+            <tbody>
+              {% for semana in m.semanas %}<tr>
+                {% for d in semana %}<td class="{% if d.fora %}fora{% elif d.passado %}passado{% elif d.hoje %}hoje{% endif %}">
+                  {% if d.fora %}{% elif d.aulas %}
+                  <a href="#dia-{{ d.data|date:'Y-m-d' }}" data-dia aria-label="{{ d.data|dia }}, {{ d.aulas|length }} aula{{ d.aulas|length|pluralize }}">
+                    <span class="cal-numero">{{ d.data.day }}</span>
+                    {% for a in d.aulas %}<span class="cal-aula{% if a.cancelamento %} cancelada{% endif %}">{{ a.inicio|time:"H:i" }} <span>N{{ a.nivel.numero }}</span></span>{% endfor %}
+                  </a>
+                  {% else %}<span class="cal-numero">{{ d.data.day }}</span>{% endif %}
+                </td>{% endfor %}
+              </tr>{% endfor %}
+            </tbody>
+          </table>
+          {% for r in m.recessos %}<p class="recesso">{{ r.descricao }}, de {{ r.inicio|date:"j/m" }} a {{ r.fim|date:"j/m" }}: só acontecem as aulas marcadas no calendário.</p>{% endfor %}
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+
+    <section class="meets">
+      <h2>Links do Meet</h2>
+      {% regroup horarios by nivel as grupos %}
+      {% for g in grupos %}
+      <h3>{{ g.grouper.nome }}</h3>
+      <ul>
+        {% for h in g.list %}
+        <li><span>{{ h.get_dia_semana_display|cut:"-feira"|capfirst }}, {{ h.hora_inicio|time:"H:i" }} às {{ h.hora_fim|time:"H:i" }}{% if h.rotulo %}<br><small>{{ h.rotulo }}</small>{% endif %}</span>
+          {% if h.link_meet %}<a href="{{ h.link_meet }}" target="_blank" rel="noopener" aria-label="Entrar no Meet: {{ h }}">Entrar</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% empty %}<p class="vazio">Os horários das aulas ainda não foram cadastrados.</p>{% endfor %}
+    </section>
+  </div>
+
+  {% if cancelamentos %}
+  <section class="cancelamentos">
+    <h2>Aulas canceladas</h2>
+    <ul>
+      {% for c in cancelamentos %}
+      <li><span>{{ c.data|dia|capfirst }}, {{ c.horario.hora_inicio|time:"H:i" }}, {{ c.horario.nome }}{% if c.motivo %}. Motivo: {{ c.motivo }}{% endif %}</span>
+        <form method="post" action="{% url 'desfazer_cancelamento' c.pk %}">{% csrf_token %}<button class="botao botao-leve">Desfazer</button></form></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <section class="agenda">
+    <h2>Próximas aulas</h2>
+    {% for d in dias %}
+    <article id="dia-{{ d.data|date:'Y-m-d' }}" class="agenda-dia">
+      <h3>{{ d.data|dia_relativo:hoje|capfirst }}</h3>
+      <ul>
+        {% for a in d.aulas %}
+        <li>
+          <span class="agenda-hora">{% if a.cancelamento %}<s>{{ a.inicio|time:"H:i" }} às {{ a.fim|time:"H:i" }}</s>{% else %}{{ a.inicio|time:"H:i" }} às {{ a.fim|time:"H:i" }}{% endif %}</span>
+          <span class="agenda-nome">{{ a.nome }}{% if a.cancelamento %}<br><small>Aula cancelada{% if a.cancelamento.motivo %}: {{ a.cancelamento.motivo }}{% endif %}</small>{% endif %}</span>
+          {% if a.cancelamento %}{% if user.is_staff %}<form method="post" action="{% url 'desfazer_cancelamento' a.cancelamento.pk %}">{% csrf_token %}<button class="botao-texto">Desfazer cancelamento</button></form>{% endif %}
+          {% else %}<span class="agenda-acoes">
+            {% if user.is_staff and a.horario_id %}<a href="{% url 'cancelar_aula_calendario' %}?horario={{ a.horario_id }}&amp;data={{ a.data|date:'Y-m-d' }}" data-painel>Cancelar</a>{% endif %}
+            {% if a.link %}<a href="{{ a.link }}" target="_blank" rel="noopener">Entrar no Meet</a>{% endif %}
+          </span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </article>
+    {% empty %}<p class="vazio">Nenhuma aula marcada neste mês nem no próximo.</p>{% endfor %}
+  </section>
+</div>
+{% endblock %}

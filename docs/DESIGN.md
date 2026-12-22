@@ -17,7 +17,7 @@ A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = 
 | névoa | `#EDF3EF` | fundo de áreas secundárias |
 | branco | `#FFFFFF` | fundo |
 
-Texto branco não vai sobre o verde do logo: o contraste é 2,8. Ali o texto é noite.
+Texto branco não vai sobre o verde do logo: o contraste é 2,8. Ali o texto é `#04280F`, mais escuro que o noite (que daria 4,35, abaixo do mínimo de 4,5).
 
 ## Letra
 
@@ -30,7 +30,7 @@ Uma coisa se mexe quando vai de um lugar a outro, ou em resposta ao dedo.
 - O marcador de nível, de mês e de página desliza até a opção escolhida. No calendário, ele acompanha o arraste.
 - Formulários curtos e detalhes do dia sobem num painel, que fecha puxando para baixo.
 - Botões cedem um pouco ao serem pressionados. Passar o mouse muda a cor, não o tamanho.
-- Entre páginas, a transição é do próprio navegador (`@view-transition`).
+- Entre páginas, o marcador do menu e o título da aula viajam até o lugar novo (`@view-transition`). O resto troca na hora: se a página inteira entrasse na animação, os cliques se perderiam por meio segundo.
 - Molas (`linear()`) só em deslocamento. Cor e opacidade usam transição comum, de 150 ms.
 - Com "reduzir movimento" ligado no sistema, nada desliza.
 

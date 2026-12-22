@@ -16,6 +16,8 @@ def lista_posts(request):
         Post.objects.visiveis_para(request.user)
         .select_related('autor', 'nivel')
         .annotate(total_comentarios=Count('comentarios'))
+        # O GROUP BY da contagem faz o Django ignorar a ordem padrão do modelo.
+        .order_by('-criado_em', '-pk')
     )
     return render(request, 'comunidade/lista.html', listar(request, posts, ['titulo', 'texto']))
 

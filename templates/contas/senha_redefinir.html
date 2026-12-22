@@ -1,0 +1,16 @@
+{% extends 'contas/moldura.html' %}
+{% block titulo %}Nova senha | Curso Solução{% endblock %}
+{% block conteudo %}
+{% if validlink %}
+<h1>Criar nova senha</h1>
+<form method="post" class="formulario">
+  {% csrf_token %}{% include 'partes/erros.html' %}
+  {% for campo in form %}{% include 'partes/campo.html' %}{% endfor %}
+  <button class="botao botao-grande">Salvar senha</button>
+</form>
+{% else %}
+<h1>Este link não vale mais</h1>
+<p>Ele já foi usado ou passou do prazo.</p>
+<p><a class="botao" href="{% url 'password_reset' %}">Pedir outro link</a></p>
+{% endif %}
+{% endblock %}

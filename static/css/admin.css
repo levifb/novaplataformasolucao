@@ -1,0 +1,8 @@
+:root {
+  --primary: #0f7b3b; --secondary: #073d1d; --accent: #fff; --primary-fg: #fff;
+  --header-bg: #073d1d; --header-color: #cfe3d6; --header-link-color: #fff; --header-branding-color: #fff;
+  --breadcrumbs-bg: #0f7b3b; --breadcrumbs-fg: #fff; --breadcrumbs-link-fg: #fff;
+  --link-fg: #1456a0; --link-hover-color: #073d1d; --link-selected-fg: #0f7b3b;
+  --button-bg: #0f7b3b; --button-hover-bg: #0b6330; --default-button-bg: #073d1d; --default-button-hover-bg: #04280f;
+}
+#site-name img { display: block; height: 44px; width: auto; }

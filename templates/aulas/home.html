@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load datas %}
+{% block conteudo %}
+<section class="proxima">
+  <div class="largura">
+    <h1 class="ola">Olá, {% if user.is_staff %}Professor(a) {% endif %}{{ user.nome_curto }}</h1>
+    {% if proxima %}
+    <div class="proxima-aula">
+      <div>
+        <p class="proxima-chamada">{% if ao_vivo %}{{ proxima.nome }}, acontecendo agora{% else %}Próxima aula: {{ proxima.nome }}{% endif %}</p>
+        <p class="proxima-quando">{{ proxima.data|dia_relativo:hoje }} <span>{{ proxima.inicio|time:"H:i" }} às {{ proxima.fim|time:"H:i" }}</span></p>
+      </div>
+      {% if proxima.link %}<a class="botao botao-escuro botao-grande" href="{{ proxima.link }}" target="_blank" rel="noopener">Entrar no Meet</a>
+      {% else %}<p>O link do Meet ainda não foi cadastrado.</p>{% endif %}
+    </div>
+    {% else %}
+    <p class="proxima-chamada">Nenhuma aula marcada para os próximos meses. Quando houver, ela aparece aqui.</p>
+    {% endif %}
+  </div>
+  {% if proximos_dias %}
+  <ul class="faixa" data-arrastar tabindex="0" aria-label="Próximos dias de aula">
+    {% for d in proximos_dias %}
+    <li>
+      <a href="{% url 'calendario' %}#dia-{{ d.data|date:'Y-m-d' }}">
+        <span class="faixa-dia">{{ d.data.day }}</span>
+        <span class="faixa-semana">{{ d.data|semana }}, {{ d.data|date:"M"|lower }}</span>
+        {% for a in d.aulas %}<span class="faixa-aula">{% if a.cancelamento %}<s>{{ a.inicio|time:"H:i" }} {{ a.nome }}</s> cancelada{% else %}{{ a.inicio|time:"H:i" }} {{ a.nome }}{% endif %}</span>{% endfor %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section class="largura">
+  <div class="cabeca">
+    <h2>Aulas anteriores</h2>
+    {% if user.is_staff %}<a class="botao" href="{% url 'admin:aulas_aula_add' %}">Nova aula</a>{% endif %}
+  </div>
+  {% include 'partes/filtros.html' with rotulo='Buscar aula pelo título' %}
+  <div id="lista" class="lista">
+    {% regroup pagina by data|date:"Y-m" as meses %}
+    {% for m in meses %}
+    <section class="mes">
+      <h3>{{ m.list.0.data|mes }} <span>{{ m.list.0.data.year }}</span></h3>
+      <ul>
+        {% for aula in m.list %}
+        <li><a class="linha" href="{{ aula.get_absolute_url }}">
+          <time datetime="{{ aula.data|date:'Y-m-d' }}">{{ aula.data.day }}</time>
+          <span class="linha-texto">
+            <span class="linha-titulo">{{ aula.titulo }}</span>
+            <span class="linha-meta"><span>{{ aula.nivel.nome }}</span>{% if aula.link_gravacao %}<span>gravação</span>{% endif %}{% if aula.material %}<span>material resolvido</span>{% endif %}</span>
+          </span>
+        </a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% empty %}
+    <p class="vazio">{% if busca %}Nenhuma aula com "{{ busca }}" no título.{% else %}As aulas aparecem aqui depois que acontecem.{% endif %}</p>
+    {% endfor %}
+    {% include 'partes/paginacao.html' %}
+  </div>
+</section>
+{% endblock %}

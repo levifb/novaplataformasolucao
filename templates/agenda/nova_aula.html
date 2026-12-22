@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block titulo %}Nova aula | Curso Solução{% endblock %}
+{% block conteudo %}
+<div class="largura pagina estreita">
+  <a class="voltar" href="{% url 'calendario' %}">Calendário</a>
+  <div data-conteudo-painel>
+    <h1>Nova aula</h1>
+    <p class="intro">Aparece no calendário de todos os alunos do nível.</p>
+    <form method="post" action="{{ request.path }}" class="formulario" hx-post="{{ request.path }}" hx-target="closest [data-conteudo-painel]" hx-select="[data-conteudo-painel]" hx-swap="outerHTML" hx-disabled-elt="find .botao">
+      {% csrf_token %}{% include 'partes/erros.html' %}
+      {% include 'partes/campo.html' with campo=form.nivel %}
+      {% include 'partes/campo.html' with campo=form.data %}
+      <div class="lado-a-lado">
+        {% include 'partes/campo.html' with campo=form.hora_inicio %}
+        {% include 'partes/campo.html' with campo=form.hora_fim %}
+      </div>
+      {% include 'partes/campo.html' with campo=form.link_meet %}
+      <button class="botao">Cadastrar aula</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

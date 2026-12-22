@@ -1,0 +1,6 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{% block title %}{{ title }} | Curso Solução{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'home' %}"><img src="{% static 'img/logosolucao.png' %}" alt="Curso Solução, voltar para a plataforma" height="44"></a></div>{% endblock %}
+{% block nav-global %}{% endblock %}
