@@ -1,0 +1,100 @@
+# Design
+
+## De onde vem
+
+O logo do curso é um infinito verde com letras brancas pesadas. A interface sai daí.
+
+A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = cos t / (1 + sen² t)`, `y = sen t · x`). São dois laços e dois perfis: trocar de "Sou aluno" para "Quero assinar" leva o marcador pela curva até o outro laço. É o único gesto chamativo. No resto da plataforma, a pessoa quer achar a aula e entrar.
+
+## Cores
+
+| Nome | Valor | Uso |
+|---|---|---|
+| verde | `#16B055` | o do logo; áreas grandes, marcadores, traços |
+| verde fundo | `#0F7B3B` | botões e texto verde (contraste 5,4 com branco) |
+| noite | `#073D1D` | cabeçalho e títulos; é onde o logo branco aparece bem |
+| azul | `#1456A0` | links e foco; vem da plataforma antiga |
+| névoa | `#EDF3EF` | fundo de áreas secundárias |
+| branco | `#FFFFFF` | fundo |
+
+Texto branco não vai sobre o verde do logo: o contraste é 2,8. Ali o texto é noite.
+
+## Letra
+
+Fira Sans, porque é parecida com as letras do logo e tem algarismos que alinham em coluna. Fira Sans Condensed só em datas e no calendário, onde falta espaço. As fontes ficam no próprio site.
+
+## Movimento
+
+Uma coisa se mexe quando vai de um lugar a outro, ou em resposta ao dedo.
+
+- O marcador de nível, de mês e de página desliza até a opção escolhida. No calendário, ele acompanha o arraste.
+- Formulários curtos e detalhes do dia sobem num painel, que fecha puxando para baixo.
+- Botões cedem um pouco ao serem pressionados. Passar o mouse muda a cor, não o tamanho.
+- Entre páginas, a transição é do próprio navegador (`@view-transition`).
+- Molas (`linear()`) só em deslocamento. Cor e opacidade usam transição comum, de 150 ms.
+- Com "reduzir movimento" ligado no sistema, nada desliza.
+
+Sem JavaScript, tudo continua funcionando com páginas inteiras.
+
+## O que denuncia IA
+
+Lista montada a partir das fontes no fim da página. Nenhum item prova nada sozinho; o problema é usar por reflexo.
+
+### Aparência
+
+- gradiente roxo, índigo ou azul, e texto com gradiente
+- fundo quase preto com brilho neon
+- fundo creme com título em serifa e detalhe terracota
+- Inter, Geist, Space Grotesk ou Manrope sem motivo
+- serifa itálica em uma palavra do título
+- letra monoespaçada em texto comum
+- tudo com o mesmo raio, a mesma sombra e o mesmo espaço
+- vidro fosco e sombra enorme e difusa
+- barra colorida na lateral esquerda de um bloco
+- ícone dentro de quadradinho arredondado com fundo da mesma cor
+- emoji no lugar de ícone; brilhinhos
+- bolinha verde piscando sem indicar estado
+- cinza claro sobre branco
+
+### Estrutura
+
+- selo, título centralizado enorme, subtítulo e dois botões
+- três cartões iguais em fila
+- cartão dentro de cartão
+- rótulo em maiúsculas espaçadas em cima de cada título
+- 01, 02, 03 em coisas que não são sequência
+- trio de números redondos ("10 mil alunos")
+- etiqueta em tudo
+- itens separados por pontinho no meio da linha
+
+### Texto
+
+- "não é só X, é Y"
+- promessa vaga que caberia em qualquer site
+- travessão a cada frase
+- trios de adjetivos
+- dado, depoimento ou número inventado
+- botão "Enviar" ou "Saiba mais" que não diz o que faz
+- seta no fim de todo link
+
+### Comportamento
+
+- tudo surge de baixo com fade ao rolar
+- cartão que cresce ao passar o mouse
+- `transition: all`
+- botão que não faz nada
+- só o caso feliz: sem tela vazia, sem erro, sem espera
+
+### Da plataforma antiga, que também sai
+
+Papel quadriculado no fundo, quadradinho verde no fim dos títulos, títulos em serifa, etiquetas em monoespaçada maiúscula, borda verde na lateral dos comentários e emoji no botão de PDF.
+
+## Fontes
+
+- [60+ Signs of AI Slop in UI Design](https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design), Supercharge
+- [Spot the Slop](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c), Kosta Canatselis
+- [7 Signs a UI Has Been Vibe Coded](https://www.thefountaininstitute.com/blog/signs-vibe-coded-ui), Fountain Institute
+- [AI Slop Web Design](https://www.925studios.co/blog/ai-slop-web-design-guide), 925 Studios
+- catálogo da skill `kill-ai-slop`
+- [Springs em CSS](https://joshwcomeau.com/animation/linear-timing-function), Josh Comeau
+- [Transições entre páginas](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document), Chrome
