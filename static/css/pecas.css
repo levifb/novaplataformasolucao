@@ -11,9 +11,9 @@
 .botao:active { scale: .96; transition-duration: .15s, .08s; }
 .botao:disabled { opacity: .6; cursor: progress; }
 .botao-leve { background: var(--nevoa); color: var(--noite); }
-.botao-leve:hover { background: #dde8e1; }
-.botao-escuro { background: var(--tinta); }
-.botao-escuro:hover { background: #0b4420; }
+.botao-leve:hover { background: var(--nevoa-2); }
+.botao-verde { background: var(--verde); color: var(--tinta); }
+.botao-verde:hover { background: #2bc56a; }
 .botao-perigo { background: var(--erro); }
 .botao-perigo:hover { background: #8f1d17; }
 .botao-grande { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.125rem; }
@@ -29,14 +29,14 @@
 .topo-logo img { width: 118px; }
 .topo-conta { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .topo-conta a, .topo-conta button {
-  background: none; border: 0; padding: .5rem 0; color: #cfe3d6; font-size: 1rem; text-decoration: none;
+  background: none; border: 0; padding: .5rem 0; color: var(--sobre-noite); font-size: 1rem; text-decoration: none;
 }
 .topo-conta a:hover, .topo-conta button:hover { color: #fff; text-decoration: underline; }
 .topo :focus-visible, .entrada :focus-visible { outline-color: #fff; }
 .nav { display: flex; align-self: stretch; }
 .nav a {
   position: relative; display: flex; align-items: center; padding: 0 1rem;
-  color: #cfe3d6; font-weight: 500; text-decoration: none;
+  color: var(--sobre-noite); font-weight: 500; text-decoration: none;
 }
 .nav a:hover, .nav a[aria-current] { color: #fff; }
 .nav-marca {
@@ -106,7 +106,7 @@ html:not(.js) .segmentos input:checked + span, html:not(.js) .segmentos > a[aria
 /* formulários */
 input:not([type=radio], [type=checkbox], [type=file], [type=hidden]), textarea, select {
   width: 100%; min-height: 2.75rem; padding: .5rem .75rem;
-  border: 1px solid #8ba194; border-radius: var(--raio-p); background: #fff;
+  border: 1px solid #8799ad; border-radius: var(--raio-p); background: #fff;
 }
 textarea { resize: vertical; }
 input:hover, textarea:hover, select:hover { border-color: var(--noite); }
@@ -164,10 +164,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
 }
 .painel[open] { translate: 0 0; transition-duration: .38s; transition-timing-function: cubic-bezier(.2, .9, .3, 1); }
 @starting-style { .painel[open] { translate: 100% 0; } }
-.painel::backdrop, .confirmar::backdrop { background: rgb(4 40 15 / .5); }
+.painel::backdrop, .confirmar::backdrop { background: rgb(9 26 47 / .55); }
 .painel-puxador { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
 .painel-fechar { background: none; border: 0; padding: .5rem 0; color: var(--azul); }
-.painel h1, .painel h3 { font-size: 1.625rem; font-weight: 800; }
+.painel h1, .painel h3 { font: 800 1.5rem/1.2 var(--titulo); letter-spacing: -.02em; }
 @media (max-width: 720px) {
   .painel {
     inset: auto 0 0; width: 100%; height: auto; max-height: 88dvh;

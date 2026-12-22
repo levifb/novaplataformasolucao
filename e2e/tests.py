@@ -78,6 +78,13 @@ class Navegador:
         self.p.get_by_role('link', name='Sou aluno').click()
         expect(self.p.get_by_label('Email')).to_be_visible()
 
+        # A faixa anda sempre para o mesmo lado: ida e volta somam uma volta inteira.
+        faixa = self.p.locator('.infinito-corre')
+        expect(faixa).to_have_css('stroke-dashoffset', '-154.5px')
+        self.p.get_by_role('link', name='Sou aluno').click()
+        self.p.wait_for_timeout(200)
+        expect(faixa).to_have_css('stroke-dashoffset', '-154.5px')
+
     def test_filtra_e_busca_sem_recarregar(self):
         self.entrar('professor')
         self.p.evaluate('window.mesmaPagina = true')

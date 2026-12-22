@@ -52,6 +52,9 @@
     if (!link || e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     const lado = link.dataset.ir;
+    if (lado === infinito.dataset.lado) return;
+    const giro = parseFloat(getComputedStyle(infinito).getPropertyValue('--giro'));
+    infinito.style.setProperty('--giro', giro - 50);
     infinito.dataset.lado = lado;
     infinito.querySelectorAll('a').forEach((a) => {
       if (a === link) a.setAttribute('aria-current', 'true');

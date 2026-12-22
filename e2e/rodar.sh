@@ -1,5 +1,6 @@
 #!/bin/sh
 # Todos os testes, em partes que rodam ao mesmo tempo. Uso: sh e2e/rodar.sh
+# As partes são divididas pela primeira letra do teste: letra nova precisa entrar num -k.
 PY=${PY:-python}
 saida=$(mktemp -d)
 rodar() { nome=$1; shift; "$PY" manage.py test "$@" >"$saida/$nome" 2>&1 || touch "$saida/$nome.falhou"; }

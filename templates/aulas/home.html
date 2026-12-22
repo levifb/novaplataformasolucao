@@ -10,7 +10,7 @@
         <p class="proxima-chamada">{% if ao_vivo %}{{ proxima.nome }}, acontecendo agora{% else %}Próxima aula: {{ proxima.nome }}{% endif %}</p>
         <p class="proxima-quando">{{ proxima.data|dia_relativo:hoje }} <span>{{ proxima.inicio|time:"H:i" }} às {{ proxima.fim|time:"H:i" }}</span></p>
       </div>
-      {% if proxima.link %}<a class="botao botao-escuro botao-grande" href="{{ proxima.link }}" target="_blank" rel="noopener">Entrar no Meet</a>
+      {% if proxima.link %}<a class="botao botao-verde botao-grande" href="{{ proxima.link }}" target="_blank" rel="noopener">Entrar no Meet</a>
       {% else %}<p>O link do Meet ainda não foi cadastrado.</p>{% endif %}
     </div>
     {% else %}

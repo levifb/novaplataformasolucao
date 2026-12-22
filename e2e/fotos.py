@@ -23,7 +23,7 @@ def main(base):
             pagina.on('pageerror', lambda e: print('erro:', e))
 
             def foto(arquivo, inteira=True, nome=nome, pagina=pagina):
-                pagina.wait_for_timeout(700)
+                pagina.wait_for_timeout(1100)
                 pagina.screenshot(path=PASTA / f'{nome}-{arquivo}.png', full_page=inteira)
 
             pagina.goto(f'{base}/entrar/')

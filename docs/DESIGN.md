@@ -2,26 +2,29 @@
 
 ## De onde vem
 
-O logo do curso é um infinito verde com letras brancas pesadas. A interface sai daí.
+O logo do curso é um infinito verde com letras brancas pesadas, e as cores do curso são azul e verde. A interface sai daí.
 
-A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = cos t / (1 + sen² t)`, `y = sen t · x`). São dois laços e dois perfis: trocar de "Sou aluno" para "Quero assinar" leva o marcador pela curva até o outro laço. É o único gesto chamativo. No resto da plataforma, a pessoa quer achar a aula e entrar.
+A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = cos t / (1 + sen² t)`, `y = sen t · x`). São dois laços e dois perfis: trocar de "Sou aluno" para "Quero assinar" faz a faixa verde correr pela curva azul até o outro laço, sempre no mesmo sentido. É o único gesto chamativo. No resto da plataforma, a pessoa quer achar a aula e entrar.
 
 ## Cores
 
 | Nome | Valor | Uso |
 |---|---|---|
-| verde | `#16B055` | o do logo; áreas grandes, marcadores, traços |
-| verde fundo | `#0F7B3B` | botões e texto verde (contraste 5,4 com branco) |
-| noite | `#073D1D` | cabeçalho e títulos; é onde o logo branco aparece bem |
-| azul | `#1456A0` | links e foco; vem da plataforma antiga |
-| névoa | `#EDF3EF` | fundo de áreas secundárias |
+| noite | `#0F2B4C` | cabeçalho, tela de entrada, títulos |
+| azul | `#1456A0` | destaque da próxima aula, datas, links, foco |
+| azul vivo | `#1D66B8` | o infinito da tela de entrada |
+| verde | `#16B055` | o do logo; item ativo e o botão do Meet |
+| verde fundo | `#0F7B3B` | botões (contraste 5,4 com branco) |
+| névoa | `#EBF1F8` | fundo de áreas secundárias |
 | branco | `#FFFFFF` | fundo |
 
-Texto branco não vai sobre o verde do logo: o contraste é 2,8. Ali o texto é `#04280F`, mais escuro que o noite (que daria 4,35, abaixo do mínimo de 4,5).
+As cores do curso são azul e verde, e as duas aparecem em toda página: o azul estrutura, o verde marca o que está ativo e o que se aperta.
+
+Texto branco não vai sobre o verde do logo: o contraste é 2,8. Ali o texto é `#06182C`.
 
 ## Letra
 
-Fira Sans, porque é parecida com as letras do logo e tem algarismos que alinham em coluna. Fira Sans Condensed só em datas e no calendário, onde falta espaço. As fontes ficam no próprio site.
+Open Sans ExtraBold nos títulos e no infinito, porque é praticamente a letra do logo. Fira Sans no resto: lê bem em tamanho pequeno e tem algarismos que alinham em coluna. Fira Sans Condensed só em datas e no calendário, onde falta espaço. As fontes ficam no próprio site.
 
 ## Movimento
 

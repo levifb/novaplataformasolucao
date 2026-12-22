@@ -22,21 +22,26 @@
 .infinito { position: relative; margin-bottom: 5rem; }
 .infinito svg { width: 100%; overflow: visible; }
 .infinito path { fill: none; stroke-width: 44; }
-.infinito-base { stroke: var(--verde-fundo); }
+.infinito-base { stroke: var(--azul-vivo); }
 .infinito-corre {
   stroke: var(--verde); /* para antes do cruzamento, dos dois lados */
-  stroke-dasharray: 41 59; stroke-dashoffset: -4.5;
-  transition: stroke-dashoffset .9s cubic-bezier(.45, .05, .2, 1);
+  stroke-dasharray: 41 59; stroke-dashoffset: var(--giro);
+  transition: stroke-dashoffset 1s cubic-bezier(.45, .05, .2, 1);
 }
-.infinito[data-lado=aluno] .infinito-corre { stroke-dashoffset: -54.5; }
+/* pathLength é 100: cada laço são 50. O JS só soma, para girar sempre no mesmo sentido. */
+.infinito[data-lado=aluno] { --giro: -54.5; }
+.infinito[data-lado=assinante] { --giro: -104.5; }
+/* uma volta ao abrir a página */
+@starting-style { .infinito-corre { stroke-dashoffset: 45.5; } }
 .infinito a {
   position: absolute; top: 50%; translate: -50% -50%; width: 27%; padding: 1.25rem 0;
-  color: #cfe3d6; font-size: clamp(1.0625rem, 2.3vw, 1.625rem); font-weight: 700; line-height: 1.15;
+  color: var(--sobre-noite); font: 800 clamp(1.0625rem, 2.1vw, 1.5rem)/1.15 var(--titulo); letter-spacing: -.02em;
   text-align: center; text-decoration: none; transition: color .2s;
 }
 .infinito a:hover, .infinito a[aria-current] { color: #fff; }
-.infinito a[data-ir=aluno] { left: 25%; }
-.infinito a[data-ir=assinante] { left: 75%; }
+.infinito a span { display: block; }
+.infinito a[data-ir=aluno] { left: 24%; }
+.infinito a[data-ir=assinante] { left: 76%; }
 @media (max-width: 860px) {
   .entrada-dentro { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; padding: 1.25rem 1rem 2rem; }
   .entrada-logo { align-self: center; }
@@ -47,12 +52,12 @@
 }
 
 /* início */
-.proxima { background: var(--verde); color: var(--tinta); padding-block: 2rem 0; margin-bottom: 3rem; }
-.proxima :focus-visible { outline-color: var(--tinta); }
-.ola { font-size: 1.125rem; font-weight: 500; letter-spacing: 0; color: inherit; }
+.proxima { background: var(--azul); color: #fff; padding-block: 2rem 0; margin-bottom: 3rem; }
+.proxima :focus-visible { outline-color: #fff; }
+.ola { font: 500 1.125rem/1.5 Fira, sans-serif; letter-spacing: 0; color: inherit; }
 .proxima-aula { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; margin-top: 1.75rem; }
 .proxima-chamada { font-size: 1.125rem; }
-.proxima-quando { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; }
+.proxima-quando { font: 800 clamp(1.875rem, 4.6vw, 3.125rem)/1.12 var(--titulo); letter-spacing: -.03em; }
 .proxima-quando::first-letter { text-transform: uppercase; }
 .proxima-quando span { display: block; }
 .faixa {
@@ -68,8 +73,8 @@
 }
 .faixa :focus-visible { outline-color: #fff; outline-offset: -3px; }
 .faixa-dia { font: 700 2.25rem/1 var(--condensada); }
-.faixa a:hover .faixa-dia { color: #7fdca3; }
-.faixa-semana { color: #cfe3d6; }
+.faixa a:hover .faixa-dia { color: #5fd893; }
+.faixa-semana { color: var(--sobre-noite); }
 .faixa-aula { grid-column: 1 / -1; margin-top: .375rem; font-size: .9375rem; }
 
 .mes { display: grid; grid-template-columns: 11rem 1fr; border-top: 1px solid var(--linha); }
@@ -81,7 +86,7 @@
 }
 .mes li + li .linha { border-top: 1px solid var(--linha); }
 .linha:hover, .posts a:hover { background: var(--nevoa); }
-.linha time { font: 700 1.875rem/1 var(--condensada); color: var(--verde-fundo); }
+.linha time { font: 700 1.875rem/1 var(--condensada); color: var(--azul); }
 .linha-titulo { display: block; overflow-wrap: anywhere; width: fit-content; font-size: 1.1875rem; font-weight: 500; line-height: 1.3; color: var(--noite); }
 .titulo-viaja { width: fit-content; view-transition-name: titulo; }
 @media (max-width: 720px) {
@@ -134,10 +139,10 @@
 .cal td { height: 5.5rem; padding: 0; vertical-align: top; border-top: 1px solid var(--linha); font-family: var(--condensada); }
 .cal td > * { display: block; padding: .375rem .5rem; }
 .cal td > a { height: 100%; background: var(--nevoa); color: var(--noite); text-decoration: none; transition: background-color .15s; }
-.cal td > a:hover { background: #d3e8db; }
+.cal td > a:hover { background: var(--nevoa-2); }
 .cal-numero { font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
 .cal td > a .cal-numero { font-weight: 700; }
-.cal .passado { color: #8b9b91; }
+.cal .passado { color: #8694a3; }
 .cal .hoje .cal-numero { text-decoration: underline 3px var(--verde); text-underline-offset: .3em; font-weight: 700; }
 .cal-aula { display: block; font-weight: 500; line-height: 1.3; white-space: nowrap; }
 .cal-aula.cancelada { text-decoration: line-through; color: var(--texto-2); }
