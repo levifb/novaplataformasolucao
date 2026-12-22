@@ -201,6 +201,9 @@ class Navegador:
         for caminho in ('/', '/calendario/', '/materiais/', '/comunidade/', '/comunidade/novo/'):
             self.ir(caminho)
             self.conferir_largura()
+            self.p.set_viewport_size({'width': 320, 'height': 568})
+            self.conferir_largura()
+            self.p.set_viewport_size(self.tela['viewport'])
 
 
 @tag('pc')

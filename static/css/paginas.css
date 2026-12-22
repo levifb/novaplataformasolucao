@@ -1,5 +1,6 @@
 /* entrada e senha */
 .entrada { background: var(--noite); padding: 0; }
+html:has(.entrada) { scrollbar-gutter: auto; }
 .entrada-dentro {
   min-height: 100dvh; max-width: 76rem; margin: auto; padding: 2rem;
   display: grid; grid-template: auto 1fr / 1fr minmax(20rem, 25rem); column-gap: 4rem; align-items: center;
@@ -19,9 +20,30 @@
 .folha-dupla section[data-de=aluno][inert] { translate: -110% 0; }
 .folha-dupla section[data-de=assinante][inert] { translate: 110% 0; }
 
-.infinito { position: relative; margin-bottom: 5rem; }
-.infinito svg { width: 100%; overflow: visible; }
-.infinito path { fill: none; stroke-width: 44; }
+/* Tela de entrada: a curva no azul, a folha branca ocupando a lateral inteira. */
+.entrada-dentro:has(.folha-dupla) {
+  max-width: none; padding: 0 0 0 clamp(2rem, 4vw, 4.5rem); column-gap: clamp(2rem, 5vw, 5rem);
+  grid-template: auto 1fr / 1fr clamp(23rem, 34vw, 32rem);
+}
+.entrada-dentro:has(.folha-dupla) .entrada-logo { grid-column: 1; padding-top: 2rem; }
+.folha-dupla {
+  grid-area: 1 / 2 / -1 / 3; align-self: stretch; align-items: center;
+  margin: 0; padding: 2.5rem clamp(2rem, 4vw, 4rem); border-radius: 0;
+}
+.folha-dupla h1 { font-size: 2.125rem; }
+.entrada-curva { container-type: inline-size; width: min(100%, 58rem); justify-self: center; margin-bottom: 5rem; }
+.entrada-curva p { margin-top: 1.5rem; color: var(--sobre-noite); font-size: 1.1875rem; text-align: center; text-wrap: balance; }
+
+.infinito { position: relative; }
+.infinito svg { display: block; width: 100%; overflow: visible; }
+.infinito path { fill: none; stroke-width: 36; }
+.infinito .laco { fill: #143c6b; stroke: none; transition: fill .3s; }
+@media (hover: hover) {
+  .infinito:has([data-ir=aluno]:hover) .laco[data-de=aluno],
+  .infinito:has([data-ir=assinante]:hover) .laco[data-de=assinante] { fill: var(--azul); }
+}
+.infinito[data-lado=aluno]:not(#_) .laco[data-de=aluno],
+.infinito[data-lado=assinante]:not(#_) .laco[data-de=assinante] { fill: var(--verde-fundo); transition: fill .5s .3s; }
 .infinito-base { stroke: var(--azul-vivo); }
 .infinito-corre {
   stroke: var(--verde); /* para antes do cruzamento, dos dois lados */
@@ -33,22 +55,34 @@
 .infinito[data-lado=assinante] { --giro: -104.5; }
 /* uma volta ao abrir a página */
 @starting-style { .infinito-corre { stroke-dashoffset: 45.5; } }
+/* A palavra pequena em cima da grande, como CURSO e SOLUÇÃO no logo. O tamanho segue a curva. */
 .infinito a {
-  position: absolute; top: 50%; translate: -50% -50%; width: 27%; padding: 1.25rem 0;
-  color: var(--sobre-noite); font: 800 clamp(1.0625rem, 2.1vw, 1.5rem)/1.15 var(--titulo); letter-spacing: -.02em;
-  text-align: center; text-decoration: none; transition: color .2s;
+  position: absolute; top: 50%; translate: -50% -50%; width: 38%; height: 78%; border-radius: 50%;
+  display: grid; align-content: center; justify-items: center;
+  color: #fff; font: 800 7cqi/1 var(--titulo); letter-spacing: -.035em;
+  text-decoration: none; transition: scale var(--mola-tempo) var(--mola);
 }
-.infinito a:hover, .infinito a[aria-current] { color: #fff; }
-.infinito a span { display: block; }
-.infinito a[data-ir=aluno] { left: 24%; }
-.infinito a[data-ir=assinante] { left: 76%; }
+.infinito a:active { scale: .95; }
+.infinito a span:first-child { font-size: .56em; letter-spacing: -.02em; }
+.infinito a span:last-child { margin-top: -.02em; padding-bottom: .22em; }
+.infinito a[data-ir=aluno] { left: 26%; }
+.infinito a[data-ir=assinante] { left: 74%; }
 @media (max-width: 860px) {
   .entrada-dentro { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; padding: 1.25rem 1rem 2rem; }
   .entrada-logo { align-self: center; }
   .entrada-logo img { width: 132px; }
-  .infinito { width: min(100%, 27rem); margin: 0 auto; }
-  .infinito a { font-size: 1.0625rem; }
   .folha, .folha:not(.folha-dupla) { width: min(27rem, 100%); margin: 0 auto; padding: 1.5rem; }
+  /* no celular a folha sobe da borda de baixo */
+  .entrada-dentro:has(.folha-dupla) { padding: 0; gap: 0; }
+  .entrada-dentro:has(.folha-dupla) .entrada-logo { padding-top: max(1rem, env(safe-area-inset-top)); }
+  .entrada-curva { width: min(100%, 30rem); margin: 0 auto; padding: .5rem .25rem 1.25rem; }
+  .entrada-curva p { margin-top: .5rem; font-size: 1rem; }
+  .folha.folha-dupla {
+    flex: 1; width: 100%; align-items: start; border-radius: var(--raio-g) var(--raio-g) 0 0;
+    padding: 1.5rem max(1.25rem, calc(50% - 13.5rem)) max(2rem, env(safe-area-inset-bottom));
+  }
+  .folha-dupla h1 { font-size: 1.625rem; }
+  .folha-dupla form { margin-top: 1rem; }
 }
 
 /* início */

@@ -4,7 +4,7 @@
 
 O logo do curso é um infinito verde com letras brancas pesadas, e as cores do curso são azul e verde. A interface sai daí.
 
-A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = cos t / (1 + sen² t)`, `y = sen t · x`). São dois laços e dois perfis: trocar de "Sou aluno" para "Quero assinar" faz a faixa verde correr pela curva azul até o outro laço, sempre no mesmo sentido. É o único gesto chamativo. No resto da plataforma, a pessoa quer achar a aula e entrar.
+A tela de entrada desenha essa curva grande, pela equação da lemniscata (`x = cos t / (1 + sen² t)`, `y = sen t · x`). São dois laços e dois perfis: trocar de "Sou aluno" para "Quero assinar" faz a faixa verde correr pela curva azul até o outro laço, sempre no mesmo sentido. O laço escolhido fica cheio de verde, e as palavras seguem a montagem do logo: "Sou" pequeno em cima de "aluno" grande, como CURSO em cima de SOLUÇÃO. No celular a folha branca sobe da borda de baixo. É o único gesto chamativo. No resto da plataforma, a pessoa quer achar a aula e entrar.
 
 ## Cores
 
