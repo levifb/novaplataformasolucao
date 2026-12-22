@@ -148,7 +148,7 @@ function Editar({ nome, id }: { nome: NomeRecurso; id: string }) {
             </p>
           )}
           <Formulario campos={r.campos} inicial={dados.registro} arquivos={dados.arquivos}
-            botao={nome === 'posts' ? 'Salvar post' : nome === 'cancelamentos' ? 'Salvar' : r.salvar}
+            botao={nome === 'posts' ? 'Salvar post' : ['cancelamentos', 'extras'].includes(nome) ? 'Salvar' : r.salvar}
             salvar={async (novo) => {
               await api('PUT', `/admin/${nome}/${id}`, novo)
               if (nome === 'niveis' || minha) await atualizar()
