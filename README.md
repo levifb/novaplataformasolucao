@@ -55,7 +55,7 @@ python manage.py test e2e       # navegador, tela de computador e de celular
 sh e2e/rodar.sh                 # tudo, em paralelo
 ```
 
-O GitHub roda tudo a cada push.
+Rode tudo antes de cada push.
 
 ## Publicar no PythonAnywhere
 
